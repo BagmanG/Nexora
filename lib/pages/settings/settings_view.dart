@@ -22,16 +22,12 @@ class SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final activeRoute = GoRouter.of(
-      context,
-    ).routeInformationProvider.value.uri.path;
+    final activeRoute = GoRouter.of(context).routeInformationProvider.value.uri.path;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(L10n.of(context).settings),
-        leading: Center(
-          child: BackButton(onPressed: () => context.go('/rooms')),
-        ),
+        leading: Center(child: BackButton(onPressed: () => context.go('/rooms'))),
       ),
       body: ListTileTheme(
         iconColor: theme.colorScheme.onSurface,
@@ -43,45 +39,40 @@ class SettingsView extends StatelessWidget {
               builder: (context, snapshot) {
                 final profile = snapshot.data;
                 final avatar = profile?.avatarUrl;
-                final mxid =
-                    Matrix.of(context).client.userID ?? L10n.of(context).user;
-                final displayname =
-                    profile?.displayName ?? mxid.localpart ?? mxid;
-                return Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(32.0),
-                      child: Stack(
+                final mxid = Matrix.of(context).client.userID ?? L10n.of(context).user;
+                final displayname = profile?.displayName ?? mxid.localpart ?? mxid;
+                return SizedBox(
+                  height: 170,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Stack(
                         children: [
                           Avatar(
                             mxContent: avatar,
                             name: displayname,
-                            size: Avatar.defaultSize * 2.5,
-                            onTap: avatar != null
-                                ? () => showDialog(
-                                    context: context,
-                                    builder: (_) => MxcImageViewer(avatar),
-                                  )
-                                : null,
+                            size: Avatar.defaultSize * 2,
+                            onTap: avatar != null ? () => showDialog(context: context, builder: (_) => MxcImageViewer(avatar)) : null,
                           ),
                           if (profile != null)
                             Positioned(
                               bottom: 0,
                               right: 0,
                               child: FloatingActionButton.small(
-                                elevation: 2,
+                                elevation: 1,
                                 onPressed: controller.setAvatarAction,
                                 heroTag: null,
+                                shape: const CircleBorder(),
                                 child: const Icon(Icons.camera_alt_outlined),
                               ),
                             ),
                         ],
                       ),
-                    ),
-                    Expanded(
-                      child: Column(
+                      SizedBox(height: 10,),
+                      Column(
                         mainAxisAlignment: .center,
-                        crossAxisAlignment: .start,
+                        crossAxisAlignment: .center,
+                        spacing: 10,
                         children: [
                           TextButton.icon(
                             onPressed: controller.setDisplaynameAction,
@@ -89,12 +80,15 @@ class SettingsView extends StatelessWidget {
                             style: TextButton.styleFrom(
                               foregroundColor: theme.colorScheme.onSurface,
                               iconColor: theme.colorScheme.onSurface,
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             label: Text(
                               displayname,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 18),
+                              style: const TextStyle(fontSize: 18,fontWeight: FontWeight.w700),
                             ),
                           ),
                           TextButton.icon(
@@ -103,6 +97,9 @@ class SettingsView extends StatelessWidget {
                             style: TextButton.styleFrom(
                               foregroundColor: theme.colorScheme.secondary,
                               iconColor: theme.colorScheme.secondary,
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             label: Text(
                               mxid,
@@ -113,8 +110,8 @@ class SettingsView extends StatelessWidget {
                           ),
                         ],
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 );
               },
             ),
@@ -129,10 +126,7 @@ class SettingsView extends StatelessWidget {
                   leading: const Icon(Icons.account_circle_outlined),
                   title: Text(L10n.of(context).manageAccount),
                   trailing: const Icon(Icons.open_in_new_outlined),
-                  onTap: () => launchUrl(
-                    accountManageUrl,
-                    mode: LaunchMode.inAppBrowserView,
-                  ),
+                  onTap: () => launchUrl(accountManageUrl, mode: LaunchMode.inAppBrowserView),
                 );
               },
             ),
@@ -148,55 +142,39 @@ class SettingsView extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.format_paint_outlined),
               title: Text(L10n.of(context).changeTheme),
-              tileColor: activeRoute.startsWith('/rooms/settings/style')
-                  ? theme.colorScheme.surfaceContainerHigh
-                  : null,
+              tileColor: activeRoute.startsWith('/rooms/settings/style') ? theme.colorScheme.surfaceContainerHigh : null,
               onTap: () => context.go('/rooms/settings/style'),
             ),
             ListTile(
               leading: const Icon(Icons.notifications_outlined),
               title: Text(L10n.of(context).notifications),
-              tileColor: activeRoute.startsWith('/rooms/settings/notifications')
-                  ? theme.colorScheme.surfaceContainerHigh
-                  : null,
+              tileColor: activeRoute.startsWith('/rooms/settings/notifications') ? theme.colorScheme.surfaceContainerHigh : null,
               onTap: () => context.go('/rooms/settings/notifications'),
             ),
             ListTile(
               leading: const Icon(Icons.devices_outlined),
               title: Text(L10n.of(context).devices),
               onTap: () => context.go('/rooms/settings/devices'),
-              tileColor: activeRoute.startsWith('/rooms/settings/devices')
-                  ? theme.colorScheme.surfaceContainerHigh
-                  : null,
+              tileColor: activeRoute.startsWith('/rooms/settings/devices') ? theme.colorScheme.surfaceContainerHigh : null,
             ),
             ListTile(
               leading: const Icon(Icons.forum_outlined),
               title: Text(L10n.of(context).chat),
               onTap: () => context.go('/rooms/settings/chat'),
-              tileColor: activeRoute.startsWith('/rooms/settings/chat')
-                  ? theme.colorScheme.surfaceContainerHigh
-                  : null,
+              tileColor: activeRoute.startsWith('/rooms/settings/chat') ? theme.colorScheme.surfaceContainerHigh : null,
             ),
             ListTile(
               leading: const Icon(Icons.shield_outlined),
               title: Text(L10n.of(context).security),
               onTap: () => context.go('/rooms/settings/security'),
-              tileColor: activeRoute.startsWith('/rooms/settings/security')
-                  ? theme.colorScheme.surfaceContainerHigh
-                  : null,
+              tileColor: activeRoute.startsWith('/rooms/settings/security') ? theme.colorScheme.surfaceContainerHigh : null,
             ),
             Divider(color: theme.dividerColor),
             ListTile(
               leading: const Icon(Icons.dns_outlined),
-              title: Text(
-                L10n.of(context).aboutHomeserver(
-                  Matrix.of(context).client.userID?.domain ?? 'homeserver',
-                ),
-              ),
+              title: Text(L10n.of(context).aboutHomeserver(Matrix.of(context).client.userID?.domain ?? 'homeserver')),
               onTap: () => context.go('/rooms/settings/homeserver'),
-              tileColor: activeRoute.startsWith('/rooms/settings/homeserver')
-                  ? theme.colorScheme.surfaceContainerHigh
-                  : null,
+              tileColor: activeRoute.startsWith('/rooms/settings/homeserver') ? theme.colorScheme.surfaceContainerHigh : null,
             ),
             ListTile(
               leading: const Icon(Icons.privacy_tip_outlined),
@@ -209,11 +187,7 @@ class SettingsView extends StatelessWidget {
               onTap: () => PlatformInfos.showDialog(context),
             ),
             Divider(color: theme.dividerColor),
-            ListTile(
-              leading: const Icon(Icons.logout_outlined),
-              title: Text(L10n.of(context).logout),
-              onTap: controller.logoutAction,
-            ),
+            ListTile(leading: const Icon(Icons.logout_outlined), title: Text(L10n.of(context).logout), onTap: controller.logoutAction),
           ],
         ),
       ),

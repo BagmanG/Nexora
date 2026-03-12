@@ -15,7 +15,8 @@ class StartChatFab extends StatelessWidget {
       foregroundColor: Theme.of(context).colorScheme.onPrimary,
       onPressed: () => context.go('/rooms/newprivatechat'),
       tooltip: L10n.of(context).newChat,
-      child: const Icon(Icons.edit_square),
+      shape: const CircleBorder(),
+      child: const Icon(Icons.edit_sharp),
     );
   }
 }

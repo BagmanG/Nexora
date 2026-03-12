@@ -551,7 +551,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "currentlyActive": "В настоящее время активен(а)",
+    "currentlyActive": "В сети",
     "@currentlyActive": {
         "type": "String",
         "placeholders": {}
@@ -968,7 +968,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "lastActiveAgo": "Последнее посещение: {localizedTimeShort}",
+    "lastActiveAgo": "Был(а) в сети: {localizedTimeShort}",
     "@lastActiveAgo": {
         "type": "String",
         "placeholders": {

@@ -82,7 +82,8 @@ class SettingsStyleView extends StatelessWidget {
                     Theme.of(context).brightness == Brightness.light
                     ? light?.primary
                     : dark?.primary;
-                final colors = [null, AppConfig.chatColor, ...Colors.primaries];
+                var colors = [null, AppConfig.chatColor, ...Colors.primaries];
+                colors.add(const Color(0xFF00D9FF));
                 if (systemColor == null) {
                   colors.remove(null);
                 }
